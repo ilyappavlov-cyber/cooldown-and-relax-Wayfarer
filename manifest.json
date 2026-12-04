@@ -1,0 +1,15 @@
+{
+  "name": "Wayfarer • ~cooldown&relax~",
+  "short_name": "Wayfarer",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F5EBD9",
+  "theme_color": "#E59A38",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='108' fill='%23F4A259'/%3E%3Ccircle cx='256' cy='190' r='82' fill='%23FFF3B0'/%3E%3Cpolygon points='0,330 145,155 280,330' fill='%236D597A' stroke='%232C1E16' stroke-width='10'/%3E%3Cpolygon points='195,330 355,130 512,330' fill='%23524163' stroke='%232C1E16' stroke-width='10'/%3E%3Cpolygon points='145,155 110,205 178,200' fill='%23FFFDF8'/%3E%3Cpolygon points='355,130 315,190 392,188' fill='%23FFFDF8'/%3E%3Crect y='325' width='512' height='115' fill='%234A7C7E' stroke='%232C1E16' stroke-width='8'/%3E%3Cpolygon points='220,320 220,245 275,320' fill='%23FFFDF8' stroke='%232C1E16' stroke-width='6'/%3E%3Crect y='430' width='512' height='82' rx='20' fill='%238B5A2B' stroke='%232C1E16' stroke-width='8'/%3E%3Crect x='330' y='350' width='84' height='95' rx='16' fill='%23FFFDF8' stroke='%232C1E16' stroke-width='8'/%3E%3Cpath d='M414 370 h24 a18 18 0 0 1 0 42 h-24' fill='none' stroke='%232C1E16' stroke-width='8'/%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml"
+    }
+  ]
+}
