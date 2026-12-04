@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Wayfarer • ~cooldown&relax~</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#E59A38" />
+  <script src="https://tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://unpkg.com" />
+  <script src="https://unpkg.com"></script>
+  <script src="https://cloudflare.com"></script>
+  <style>
+    body {
+      background-color: #F5EBD9;
+      background-image: radial-gradient(#DFCEB4 1px, transparent 1px);
+      background-size: 18px 18px;
+      color: #2C1E16;
+    }
+    .sketch-card {
+      background-color: #FFFDF8;
+      border: 2px solid #2C1E16;
+      box-shadow: 3px 3px 0px #2C1E16;
+    }
+    .sketch-input {
+      background-color: #F7EFE2;
+      border: 1.5px solid #2C1E16;
+      color: #2C1E16;
+    }
+    .sketch-input:focus {
+      outline: none;
+      background-color: #FFFDF8;
+      box-shadow: 2px 2px 0px #E59A38;
+    }
+    .sketch-btn {
+      border: 2px solid #2C1E16;
+      box-shadow: 2px 2px 0px #2C1E16;
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+    }
+    .sketch-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 0px 0px 0px #2C1E16;
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-24 font-sans antialiased selection:bg-[#E59A38]/40">
+  <!-- МОЛИТВА О ПУТЕШЕСТВУЮЩИХ (ПО ЦЕНТРУ ВВЕРХУ) -->
+  <header class="bg-gradient-to-b from-[#F4C97A] via-[#F7DFAD] to-[#F5EBD9] border-b-2 border-[#2C1E16] px-3 py-2.5 text-center">
+    <div class="max-w-3xl mx-auto">
+      <div class="flex flex-wrap items-center justify-center gap-2">
+        <span class="text-[11px] font-extrabold bg-[#FFFDF8] text-[#2C1E16] px-2.5 py-0.5 rounded-full border border-[#2C1E16]">
+          ☦️ Спаси и сохрани Боже
+        </span>
+        <span class="text-xs font-mono font-extrabold text-[#2C1E16]">Wayfarer • ~cooldown&amp;relax~</span>
+        <button type="button" onclick="togglePrayer()" id="prayerToggleBtn" class="text-[11px] bg-[#FFFDF8] hover:bg-[#E59A38]/40 text-[#2C1E16] font-bold px-2.5 py-0.5 rounded-lg border border-[#2C1E16]">
+          Свернуть молитву
+        </button>
+      </div>
+      <p id="prayerText" class="mt-2 text-xs text-[#2C1E16] italic leading-relaxed bg-[#FFFDF8]/90 p-2.5 rounded-xl border border-[#2C1E16]/40">
+        «Господи Иисусе Христе Боже наш, истинный и живый путю, сопутешествовати мнимому Твоему отцу Иосифу и Пречистей Ти Деве Матери во Египет изволивый, и Луце и Клеопе во Еммаус спутешествовавый! И ныне смиренно молим Тя, Владыко Пресвятый, и рабу Твоему сему Твоею благодатию спутешествуй. И якоже рабу Твоему Товии ангела хранителя и наставника послал еси, сохраняюща и избавляюща его от всякаго злаго обстояния видимых и невидимых врагов, и ко исполнению заповедей Твоих наставляюща, мирно же и благополучно и здраво препровождающа, и паки во свояси возвращающа; и подаждь ему все благое свое намерение во благоугождение Твое благополучно во славу Твою исполнити, и милостию Твоею благословити. Твое бо есть, еже миловати и спасати нас, и Тебе славу возсылаем со Безначальным Твоим Отцем и со Пресвятым и Благим и Животворящим Твоим Духом, ныне и присно и во веки веков. Аминь.»
+      </p>
+    </div>
+  </header>
+  <main class="max-w-3xl mx-auto px-3 sm:px-4 mt-3 space-y-3">
+
+    <!-- ВЕРХНЯЯ ПАНЕЛЬ: СЛЕВА ПРОФИЛЬ | СПРАВА СЧЁТЧИК ГРАНИЦЫ И ВИЗЫ -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+
+      <!-- Блок "Профиль" -->
+      <div class="sketch-card p-3 rounded-2xl flex flex-col justify-between space-y-2.5">
+        <div class="flex items-start justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <div class="w-10 h-10 rounded-full bg-[#F4C97A] border-2 border-[#2C1E16] flex items-center justify-center shrink-0 overflow-hidden">
+              <svg viewBox="0 0 64 64" class="w-full h-full">
+                <rect width="64" height="64" fill="#F4A259"/>
+                <circle cx="32" cy="24" r="10" fill="#FFF3B0"/>
+                <polygon points="0,44 18,22 34,44" fill="#6D597A"/>
+                <polygon points="24,44 44,18 64,44" fill="#524163"/>
+                <polygon points="18,22 13,29 22,28" fill="#FFFDF8"/>
+                <polygon points="44,18 38,26 49,26" fill="#FFFDF8"/>
+                <rect y="42" width="64" height="22" fill="#4A7C7E"/>
+                <polygon points="28,41 28,31 35,41" fill="#FFFDF8"/>
+              </svg>
+            </div>
+            <div>
+              <div class="flex items-center gap-1.5">
+                <span class="text-[10px] uppercase font-extrabold text-[#6E4730]">Профиль</span>
+                <button type="button" onclick="editProfileName()" class="text-xs text-[#6E4730] hover:text-[#C85A32]" title="Изменить имя">✏️</button>
+              </div>
+              <h2 id="profileNameDisplay" class="font-extrabold text-sm text-[#2C1E16] leading-tight">Путешественник</h2>
+              <p id="profileStatsSummary" class="text-[11px] font-semibold text-[#5A3A27]">В пути: 0 дн. • 0 км</p>
+            </div>
+          </div>
+          <div class="flex gap-1">
+            <button type="button" onclick="exportBackup()" title="Скачать бэкап" class="sketch-btn text-xs bg-[#F7EFE2] hover:bg-[#E59A38]/40 px-2 py-1 rounded-lg">💾</button>
+            <label title="Восстановить бэкап" class="sketch-btn text-xs bg-[#F7EFE2] hover:bg-[#E59A38]/40 px-2 py-1 rounded-lg cursor-pointer">
+              📂
+              <input type="file" accept=".json" onchange="importBackup(event)" class="hidden" />
+            </label>
+          </div>
+        </div>
+        <!-- Быстрый доступ к копиям документов -->
+        <div class="pt-2 border-t border-[#2C1E16]/20">
+          <div class="flex justify-between items-center mb-1">
+            <span class="text-[10px] font-extrabold uppercase text-[#5A3A27]">🛂 Копии документов:</span>
+            <button type="button" onclick="openPage('vault')" class="text-[11px] font-extrabold text-[#6D597A] hover:underline">+ Добавить</button>
+          </div>
+          <div id="quickDocsBar" class="flex flex-wrap gap-1.5"></div>
+        </div>
+      </div>
+
+      <!-- Блок "Граница и Виза" (счётчик в днях и часах) -->
+      <div class="sketch-card p-3 rounded-2xl flex flex-col justify-between space-y-2 bg-[#FFF9EE]">
+        <div class="flex justify-between items-center">
+          <span class="text-xs font-extrabold text-[#C85A32]">⏱️ Граница и визовый таймер</span>
+          <button type="button" onclick="openPage('countries')" class="text-[10px] font-extrabold bg-[#F7EFE2] hover:bg-[#E59A38]/30 text-[#2C1E16] px-2 py-0.5 rounded-lg border border-[#2C1E16]">
+            Настроить
+          </button>
+        </div>
+        <div id="topVisaWidget" class="space-y-1.5"></div>
+      </div>
+
+    </section>
+    <!-- ГЛАВНЫЙ ЭКРАН: ВЕКТОРНАЯ КАРТА МЕСТНОСТИ ВО ВСЮ ШИРИНУ -->
+    <section id="page-map" class="page-view space-y-3">
+      <div class="sketch-card w-full rounded-2xl overflow-hidden relative">
+        <div class="bg-[#E59A38] border-b-2 border-[#2C1E16] px-3 py-1.5 flex justify-between items-center">
+          <span class="text-xs font-extrabold text-[#2C1E16]">🗺️ Векторная карта местности</span>
+          <button type="button" onclick="toggleMapStyle()" id="mapStyleBtn" class="text-[11px] font-bold bg-[#FFFDF8] text-[#2C1E16] px-2.5 py-0.5 rounded-lg border border-[#2C1E16]">
+            Стиль: Иллюстрация
+          </button>
+        </div>
+        <div id="mainRouteMap" class="w-full h-[52vh] min-h-[300px] z-10"></div>
+      </div>
+
+      <!-- Текущая точка нахождения под картой -->
+      <div class="sketch-card bg-[#FBE7C6] px-4 py-3 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <span class="text-[10px] uppercase tracking-wider text-[#6E4730] font-extrabold block">📍 Текущая точка нахождения</span>
+          <h3 id="currentLocationBanner" class="text-sm sm:text-base font-extrabold text-[#2C1E16] mt-0.5">
+            Филиппины / Корон / Тагумпай (Палаван)
+          </h3>
+        </div>
+        <button type="button" onclick="openPage('countries')" class="sketch-btn text-xs bg-[#3A5A40] text-[#FFFDF8] font-bold px-3 py-1.5 rounded-xl shrink-0">
+          + Новая локация
+        </button>
+      </div>
+    </section>
+    <!-- ПОЛНОЭКРАННЫЙ БЛОК 2: ЛОКАЦИИ И ВИЗЫ (ЦВЕТ: ХВОЙНО-ЗЕЛЁНЫЙ #3A5A40) -->
+    <section id="page-countries" class="page-view hidden space-y-4">
+      <div class="sketch-card rounded-2xl overflow-hidden">
+        <div class="bg-[#3A5A40] text-[#FFFDF8] border-b-2 border-[#2C1E16] px-4 py-2.5 flex justify-between items-center">
+          <h2 class="text-sm font-extrabold">📍 Локации, границы и визы</h2>
+          <button type="button" onclick="openPage('map')" class="text-xs font-bold bg-[#FFFDF8] text-[#2C1E16] px-2.5 py-1 rounded-lg border border-[#2C1E16]">✕ На карту</button>
+        </div>
+
+        <div class="p-4 space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <input id="countryName" type="text" placeholder="Страна (Филиппины)" class="sketch-input rounded-xl px-3 py-2 text-sm" />
+            <input id="cityName" type="text" placeholder="Город (Корон)" class="sketch-input rounded-xl px-3 py-2 text-sm" />
+            <input id="districtName" type="text" placeholder="Район / Нас. пункт" class="sketch-input rounded-xl px-3 py-2 text-sm" />
+          </div>
+
+          <div class="bg-[#F7EFE2] p-2.5 rounded-xl border border-[#2C1E16]/40 space-y-2">
+            <div class="flex justify-between items-center">
+              <span class="text-[11px] font-semibold text-[#5A3A27]">Координаты (для карты и расчёта км)</span>
+              <button type="button" onclick="lookupCoordinates()" id="geoBtn" class="text-[11px] font-bold bg-[#3A5A40]/20 text-[#2C1E16] hover:bg-[#3A5A40]/30 px-2.5 py-1 rounded-lg border border-[#2C1E16]">📍 Найти автоматически</button>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <input id="locLat" type="number" step="any" placeholder="Широта (11.9986)" class="sketch-input bg-[#FFFDF8] rounded-lg px-2.5 py-1.5 text-xs" />
+              <input id="locLon" type="number" step="any" placeholder="Долгота (120.2043)" class="sketch-input bg-[#FFFDF8] rounded-lg px-2.5 py-1.5 text-xs" />
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="text-[11px] font-bold text-[#5A3A27] block mb-1">Дата и время въезда</label>
+              <input id="entryDate" type="datetime-local" class="sketch-input w-full rounded-xl px-2.5 py-2 text-xs sm:text-sm" />
+            </div>
+            <div>
+              <label class="text-[11px] font-bold text-[#5A3A27] block mb-1">Выезд (пусто = там)</label>
+              <input id="exitDate" type="datetime-local" class="sketch-input w-full rounded-xl px-2.5 py-2 text-xs sm:text-sm" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="text-[11px] font-bold text-[#5A3A27] block mb-1">Виза действует до</label>
+              <input id="visaEndDate" type="datetime-local" class="sketch-input w-full rounded-xl px-2.5 py-2 text-xs sm:text-sm" />
+            </div>
+            <div>
+              <label class="text-[11px] font-bold text-[#5A3A27] block mb-1">Или лимит дней</label>
+              <input id="visaLimitDays" type="number" placeholder="Напр. 30" class="sketch-input w-full rounded-xl px-3 py-2 text-sm" />
+            </div>
+          </div>
+
+          <button type="button" onclick="addCountryStay()" class="sketch-btn w-full bg-[#3A5A40] hover:bg-[#2F4A34] text-[#FFFDF8] font-bold py-2.5 rounded-xl text-sm">
+            Сохранить локацию
+          </button>
+        </div>
+      </div>
+
+      <div id="countriesList" class="space-y-3"></div>
+    </section>
+    <!-- ПОЛНОЭКРАННЫЙ БЛОК 3: ПУТЬ, КИЛОМЕТРАЖ И PDF (ЦВЕТ: ТЕРРАКОТОВЫЙ #C85A32) -->
+    <section id="page-route" class="page-view hidden space-y-4">
+      <div class="sketch-card rounded-2xl overflow-hidden">
+        <div class="bg-[#C85A32] text-[#FFFDF8] border-b-2 border-[#2C1E16] px-4 py-2.5 flex justify-between items-center">
+          <h2 class="text-sm font-extrabold">🧭 История пути и статистика</h2>
+          <button type="button" onclick="openPage('map')" class="text-xs font-bold bg-[#FFFDF8] text-[#2C1E16] px-2.5 py-1 rounded-lg border border-[#2C1E16]">✕ На карту</button>
+        </div>
+
+        <div class="p-4 space-y-3">
+          <div class="grid grid-cols-3 gap-2 text-center">
+            <div class="bg-[#F7EFE2] p-2.5 rounded-xl border border-[#2C1E16]">
+              <div id="statDistance" class="text-base font-extrabold text-[#C85A32]">0 км</div>
+              <div class="text-[10px] font-bold text-[#5A3A27]">Пройдено</div>
+            </div>
+            <div class="bg-[#F7EFE2] p-2.5 rounded-xl border border-[#2C1E16]">
+              <div id="statCountries" class="text-base font-extrabold text-[#3A5A40]">0</div>
+              <div class="text-[10px] font-bold text-[#5A3A27]">Стран</div>
+            </div>
+            <div class="bg-[#F7EFE2] p-2.5 rounded-xl border border-[#2C1E16]">
+              <div id="statCities" class="text-base font-extrabold text-[#B86B11]">0</div>
+              <div class="text-[10px] font-bold text-[#5A3A27]">Городов</div>
+            </div>
+          </div>
+
+          <button type="button" onclick="generatePdfReport()" class="sketch-btn w-full bg-[#C85A32] hover:bg-[#B24B26] text-[#FFFDF8] font-extrabold py-2.5 rounded-xl text-sm">
+            📄 Сформировать и скачать PDF-отчёт
+          </button>
+        </div>
+      </div>
+
+      <div class="sketch-card p-4 rounded-2xl space-y-3">
+        <h3 class="text-sm font-extrabold text-[#2C1E16]">Хронология передвижений</h3>
+        <div id="routeTimeline" class="space-y-3"></div>
+      </div>
+    </section>
+    <!-- ПОЛНОЭКРАННЫЙ БЛОК 4: РАСХОДЫ И ЧЕКИ (ЦВЕТ: ИЗУМРУДНЫЙ #2E6F40) -->
+    <section id="page-expenses" class="page-view hidden space-y-4">
+      <div class="sketch-card rounded-2xl overflow-hidden">
+        <div class="bg-[#2E6F40] text-[#FFFDF8] border-b-2 border-[#2C1E16] px-4 py-2.5 flex justify-between items-center">
+          <h2 class="text-sm font-extrabold">💸 Контроль расходов и чеки</h2>
+          <button type="button" onclick="openPage('map')" class="text-xs font-bold bg-[#FFFDF8] text-[#2C1E16] px-2.5 py-1 rounded-lg border border-[#2C1E16]">✕ На карту</button>
+        </div>
+
+        <div class="p-4 space-y-3">
+          <div class="grid grid-cols-2 gap-2">
+            <input id="expAmount" type="number" step="any" placeholder="Сумма (напр. 450)" class="sketch-input rounded-xl px-3 py-2 text-sm font-bold" />
+            <select id="expCurrency" class="sketch-input rounded-xl px-3 py-2 text-sm font-extrabold text-[#2E6F40]"></select>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <select id="expCategory" class="sketch-input rounded-xl px-3 py-2 text-sm">
+              <option value="🍜 Еда и кафе">🍜 Еда и кафе</option>
+              <option value="🏨 Жильё">🏨 Жильё</option>
+              <option value="🚕 Транспорт">🚕 Транспорт</option>
+              <option value="🎟️ Экскурсии">🎟️ Экскурсии</option>
+              <option value="🛒 Магазины">🛒 Магазины</option>
+              <option value="📱 Связь / Визы">📱 Связь / Визы</option>
+              <option value="📦 Другое">📦 Другое</option>
+            </select>
+            <input id="expCountry" type="text" placeholder="Страна / Город" class="sketch-input rounded-xl px-3 py-2 text-sm" />
+          </div>
+          <textarea id="expComment" rows="2" placeholder="Комментарий: где дешевле, лайфхак, на чём сэкономили..." class="sketch-input w-full rounded-xl px-3 py-2 text-sm"></textarea>
+          <label class="flex items-center justify-center gap-2 w-full bg-[#F7EFE2] border-2 border-dashed border-[#2C1E16]/60 rounded-xl py-2.5 text-xs font-bold text-[#5A3A27] cursor-pointer">
+            <span>📸 Прикрепить фото чека / ценника</span>
+            <input id="expPhoto" type="file" accept="image/*" class="hidden" onchange="previewFileName(this, 'expFileLabel')" />
+          </label>
+          <p id="expFileLabel" class="text-[11px] font-bold text-[#2E6F40] text-center hidden"></p>
+          <button type="button" onclick="saveExpense()" class="sketch-btn w-full bg-[#2E6F40] hover:bg-[#245832] text-[#FFFDF8] font-bold py-2.5 rounded-xl text-sm">Сохранить расход</button>
+        </div>
+      </div>
+
+      <div class="sketch-card p-3 rounded-2xl space-y-2.5 bg-[#E6F2E8]">
+        <div class="flex gap-2">
+          <input id="expSearch" type="text" oninput="renderExpenses()" placeholder="🔍 Поиск: кафе, паром, дешевле, Корон..." class="sketch-input bg-[#FFFDF8] w-full rounded-xl px-3 py-2 text-xs" />
+          <select id="expFilterCat" onchange="renderExpenses()" class="sketch-input bg-[#FFFDF8] rounded-xl px-2 py-2 text-xs font-semibold">
+            <option value="ALL">Все</option>
+            <option value="🍜 Еда и кафе">🍜 Еда</option>
+            <option value="🏨 Жильё">🏨 Жильё</option>
+            <option value="🚕 Транспорт">🚕 Транспорт</option>
+            <option value="🎟️ Экскурсии">🎟️ Туры</option>
+            <option value="🛒 Магазины">🛒 Магазины</option>
+            <option value="📱 Связь / Визы">📱 Связь</option>
+            <option value="📦 Другое">📦 Другое</option>
+          </select>
+        </div>
+        <div id="expSummary" class="flex justify-between items-center text-xs px-1 text-[#2C1E16]"></div>
+      </div>
+
+      <div id="expensesList" class="space-y-3"></div>
+    </section>
+    <!-- ПОЛНОЭКРАННЫЙ БЛОК 5: ВАЛЮТЫ (ЦВЕТ: ОХРА / ГОРЧИЧНЫЙ #D9822B) -->
+    <section id="page-currency" class="page-view hidden space-y-4">
+      <div class="sketch-card rounded-2xl overflow-hidden">
+        <div class="bg-[#D9822B] text-[#FFFDF8] border-b-2 border-[#2C1E16] px-4 py-2.5 flex justify-between items-center">
+          <h2 class="text-sm font-extrabold">💱 Мультивалютный конвертер</h2>
+          <button type="button" onclick="openPage('map')" class="text-xs font-bold bg-[#FFFDF8] text-[#2C1E16] px-2.5 py-1 rounded-lg border border-[#2C1E16]">✕ На карту</button>
+        </div>
+
+        <div class="p-4 space-y-3">
+          <div class="flex justify-between items-center">
+            <p id="ratesTimestamp" class="text-[11px] font-semibold text-[#6E4730]">Базовые курсы загружены</p>
+            <button type="button" onclick="fetchLiveRates()" id="updateRatesBtn" class="sketch-btn text-xs bg-[#D9822B] text-[#FFFDF8] font-bold px-2.5 py-1 rounded-lg">🔄 Обновить курсы</button>
+          </div>
+          <div id="currencyInputs" class="space-y-2.5"></div>
+        </div>
+      </div>
+
+      <div class="sketch-card p-4 rounded-2xl space-y-3">
+        <h3 class="text-sm font-extrabold text-[#2C1E16]">➕ Добавить новую валюту</h3>
+        <div class="grid grid-cols-3 gap-2">
+          <input id="newCurrCode" type="text" maxlength="4" placeholder="Код (THB)" class="sketch-input rounded-xl px-3 py-2 text-sm uppercase font-bold" />
+          <input id="newCurrName" type="text" placeholder="Название (Бат)" class="sketch-input rounded-xl px-3 py-2 text-sm" />
+          <input id="newCurrRate" type="number" step="any" placeholder="За 1 USD" class="sketch-input rounded-xl px-3 py-2 text-sm" />
+        </div>
+        <button type="button" onclick="addNewCurrency()" class="sketch-btn w-full bg-[#F7EFE2] hover:bg-[#D9822B]/30 text-[#2C1E16] font-bold py-2 rounded-xl text-xs">Добавить в список</button>
+      </div>
+    </section>
+    <!-- ПОЛНОЭКРАННЫЙ БЛОК 6: БИЛЕТЫ И ДОКУМЕНТЫ (ЦВЕТ: СЛИВОВЫЙ #6D597A) -->
+    <section id="page-vault" class="page-view hidden space-y-4">
+      <div class="sketch-card rounded-2xl overflow-hidden">
+        <div class="bg-[#6D597A] text-[#FFFDF8] border-b-2 border-[#2C1E16] px-4 py-2.5 flex justify-between items-center">
+          <h2 class="text-sm font-extrabold">🎫 Билеты и копии документов</h2>
+          <button type="button" onclick="openPage('map')" class="text-xs font-bold bg-[#FFFDF8] text-[#2C1E16] px-2.5 py-1 rounded-lg border border-[#2C1E16]">✕ На карту</button>
+        </div>
+
+        <div class="p-4 space-y-3">
+          <h3 class="text-xs font-extrabold uppercase text-[#6D597A]">Добавить билет / поездку</h3>
+          <div class="grid grid-cols-2 gap-2">
+            <select id="ticketTransport" class="sketch-input rounded-xl px-3 py-2 text-sm font-semibold">
+              <option value="✈️ Самолёт">✈️ Самолёт</option>
+              <option value="⛴️ Паром / Лодка">⛴️ Паром / Лодка</option>
+              <option value="🚌 Автобус">🚌 Автобус</option>
+              <option value="🚆 Поезд">🚆 Поезд</option>
+              <option value="🚗 Авто / Такси">🚗 Авто / Такси</option>
+            </select>
+            <input id="ticketDateTime" type="datetime-local" class="sketch-input rounded-xl px-3 py-2 text-sm" />
+          </div>
+          <input id="ticketRoute" type="text" placeholder="Маршрут (напр. Корон — Манила)" class="sketch-input w-full rounded-xl px-3 py-2 text-sm" />
+          <label class="flex items-center justify-center gap-2 w-full bg-[#F7EFE2] border-2 border-dashed border-[#2C1E16]/60 rounded-xl py-2.5 text-xs font-bold text-[#5A3A27] cursor-pointer">
+            <span>📎 Прикрепить фото билета / QR</span>
+            <input id="ticketPhoto" type="file" accept="image/*" class="hidden" onchange="previewFileName(this, 'ticketFileLabel')" />
+          </label>
+          <p id="ticketFileLabel" class="text-[11px] font-bold text-[#6D597A] text-center hidden"></p>
+          <button type="button" onclick="saveVaultItem('ticket')" class="sketch-btn w-full bg-[#6D597A] hover:bg-[#594764] text-[#FFFDF8] font-bold py-2.5 rounded-xl text-sm">Сохранить билет</button>
+        </div>
+      </div>
+
+      <div class="sketch-card p-4 rounded-2xl space-y-3">
+        <h3 class="text-xs font-extrabold uppercase text-[#6D597A]">Добавить важный документ (отобразится в Профиле)</h3>
+        <input id="docTitle" type="text" placeholder="Название (Загранпаспорт, Страховка, Виза)" class="sketch-input w-full rounded-xl px-3 py-2 text-sm" />
+        <label class="flex items-center justify-center gap-2 w-full bg-[#F7EFE2] border-2 border-dashed border-[#2C1E16]/60 rounded-xl py-2.5 text-xs font-bold text-[#5A3A27] cursor-pointer">
+          <span>📷 Выбрать фото документа</span>
+          <input id="docPhoto" type="file" accept="image/*" class="hidden" onchange="previewFileName(this, 'docFileLabel')" />
+        </label>
+        <p id="docFileLabel" class="text-[11px] font-bold text-[#6D597A] text-center hidden"></p>
+        <button type="button" onclick="saveVaultItem('doc')" class="sketch-btn w-full bg-[#2C1E16] text-[#FFFDF8] font-bold py-2.5 rounded-xl text-sm">Сохранить документ</button>
+      </div>
+
+      <div id="vaultList" class="space-y-3"></div>
+    </section>
+
+  </main>
+  <!-- НИЖНЯЯ ПАНЕЛЬ НАВИГАЦИИ В ОДИН РЯД (КАЖДЫЙ БЛОК СВОЕГО ЦВЕТА) -->
+  <nav class="fixed bottom-0 inset-x-0 z-40 bg-[#EADBC4]/95 backdrop-blur border-t-2 border-[#2C1E16] px-1.5 py-1.5">
+    <div class="max-w-3xl mx-auto grid grid-cols-6 gap-1">
+      <button type="button" onclick="openPage('map')" id="nav-map" class="nav-pill py-1.5 px-1 rounded-xl border-2 border-[#2C1E16] bg-[#E59A38] text-[#2C1E16] flex flex-col items-center justify-center shadow-[2px_2px_0px_#2C1E16] -translate-y-0.5">
+        <span class="text-sm leading-none">🗺️</span>
+        <span class="text-[9px] font-extrabold mt-0.5">Карта</span>
+      </button>
+      <button type="button" onclick="openPage('countries')" id="nav-countries" class="nav-pill py-1.5 px-1 rounded-xl border-2 border-[#2C1E16] bg-[#3A5A40] text-[#FFFDF8] opacity-80 flex flex-col items-center justify-center">
+        <span class="text-sm leading-none">📍</span>
+        <span class="text-[9px] font-bold mt-0.5">Локации</span>
+      </button>
+      <button type="button" onclick="openPage('route')" id="nav-route" class="nav-pill py-1.5 px-1 rounded-xl border-2 border-[#2C1E16] bg-[#C85A32] text-[#FFFDF8] opacity-80 flex flex-col items-center justify-center">
+        <span class="text-sm leading-none">🧭</span>
+        <span class="text-[9px] font-bold mt-0.5">Путь</span>
+      </button>
+      <button type="button" onclick="openPage('expenses')" id="nav-expenses" class="nav-pill py-1.5 px-1 rounded-xl border-2 border-[#2C1E16] bg-[#2E6F40] text-[#FFFDF8] opacity-80 flex flex-col items-center justify-center">
+        <span class="text-sm leading-none">💸</span>
+        <span class="text-[9px] font-bold mt-0.5">Расходы</span>
+      </button>
+      <button type="button" onclick="openPage('currency')" id="nav-currency" class="nav-pill py-1.5 px-1 rounded-xl border-2 border-[#2C1E16] bg-[#D9822B] text-[#FFFDF8] opacity-80 flex flex-col items-center justify-center">
+        <span class="text-sm leading-none">💱</span>
+        <span class="text-[9px] font-bold mt-0.5">Валюты</span>
+      </button>
+      <button type="button" onclick="openPage('vault')" id="nav-vault" class="nav-pill py-1.5 px-1 rounded-xl border-2 border-[#2C1E16] bg-[#6D597A] text-[#FFFDF8] opacity-80 flex flex-col items-center justify-center">
+        <span class="text-sm leading-none">🎫</span>
+        <span class="text-[9px] font-bold mt-0.5">Билеты</span>
+      </button>
+    </div>
+  </nav>
+
+  <div id="imageModal" onclick="this.classList.add('hidden')" class="hidden fixed inset-0 z-50 bg-[#2C1E16]/95 flex flex-col items-center justify-center p-4">
+    <p id="modalCaption" class="text-xs text-[#FBE7C6] mb-2 font-bold"></p>
+    <img id="modalImg" src="" class="max-h-[82vh] max-w-full rounded-xl object-contain border-2 border-[#FFFDF8]" />
+    <span class="text-[11px] text-[#EADBC4] mt-3">Нажмите в любом месте, чтобы закрыть</span>
+  </div>
+
+  <div id="pdfReportContainer" class="hidden"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
